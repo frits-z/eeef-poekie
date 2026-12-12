@@ -1,0 +1,2802 @@
+/* ============================================================================
+ *  POEKIE — eeef.nl — Warm Storybook UI & Animations
+ * ============================================================================ */
+
+:root {
+  --wood-light: #b98252;
+  --wood-mid: #936038;
+  --wood-dark: #6b4123;
+  --wood-border: #4d2c15;
+  --cream: #fff8eb;
+  --cream-soft: #f7ebd4;
+  --cream-border: #c59b6d;
+  --ink: #3c2618;
+  --ink-soft: #6e4e39;
+  --heart-red: #e2555a;
+  --heart-empty: #d6bfa7;
+  --gold-light: #ffe799;
+  --gold-mid: #f7c552;
+  --gold-dark: #d98e24;
+  --font-display: 'Fredoka', 'Nunito', system-ui, -apple-system, sans-serif;
+  --font-body: 'Nunito', system-ui, -apple-system, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  height: 100dvh;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 35%, #2f241d 0%, #191310 75%, #100c0a 100%);
+  color: var(--ink);
+  font-family: var(--font-body);
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+  padding: 0;
+}
+
+.is-hidden {
+  display: none !important;
+}
+
+/* ============================================================================
+ *  WERK IN UITVOERING PAGINA (vóór 25 december 2026)
+ * ============================================================================ */
+
+.maintenance-gate {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: #f6f6f7;
+  color: #24262b;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  touch-action: auto;
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+.maint-card {
+  width: 100%;
+  max-width: 380px;
+  padding: 32px 26px;
+  border-radius: 18px;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.06);
+  text-align: center;
+}
+
+.maint-icon {
+  font-size: 38px;
+  line-height: 1;
+  margin-bottom: 12px;
+}
+
+.maint-domain {
+  margin: 0 0 4px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #8b919c;
+}
+
+.maint-title {
+  margin: 0 0 10px;
+  font-size: 24px;
+  font-weight: 700;
+  color: #181a1f;
+}
+
+.maint-subtitle {
+  margin: 0 0 24px;
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: #5b616e;
+}
+
+.maint-form {
+  display: flex;
+  gap: 8px;
+  padding-top: 18px;
+  border-top: 1px solid #eef0f3;
+}
+
+.maint-input {
+  flex: 1;
+  min-width: 0;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid #d5d9e0;
+  background: #fafafa;
+  font: inherit;
+  font-size: 14px;
+  color: #181a1f;
+  outline: none;
+}
+
+.maint-input:focus {
+  border-color: #6b7280;
+  background: #ffffff;
+}
+
+.maint-submit {
+  padding: 10px 16px;
+  border-radius: 10px;
+  background: #24262b;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 600;
+  flex-shrink: 0;
+  transition: opacity 0.15s ease;
+}
+
+.maint-submit:active {
+  opacity: 0.82;
+}
+
+.maint-error {
+  margin: 10px 0 0;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #c93b3b;
+}
+
+/* ============================================================================
+ *  DESKTOP CENTERED PHONE FRAME & MOBILE FULLSCREEN
+ * ============================================================================ */
+
+.desktop-stage {
+  width: 100%;
+  height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.phone-frame {
+  position: relative;
+  width: 100%;
+  height: 100dvh;
+  overflow: hidden;
+  background: #2a1e16;
+  touch-action: none;
+}
+
+@media (min-width: 500px) {
+  .desktop-stage {
+    padding: 16px;
+  }
+
+  .phone-frame {
+    width: min(430px, calc(96dvh * 9 / 16));
+    height: min(96dvh, calc(430px * 16 / 9));
+    border-radius: 30px;
+    border: 4px solid #4a3527;
+    box-shadow:
+      0 24px 70px rgba(0, 0, 0, 0.65),
+      0 0 0 1px rgba(255, 224, 180, 0.14),
+      inset 0 0 0 1px rgba(255, 240, 210, 0.12);
+  }
+}
+
+/* ============================================================================
+ *  BOVENBALK (~14% hoogte) — Floating Warm Wooden HUD
+ * ============================================================================ */
+
+.top-bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 30;
+  padding: max(8px, env(safe-area-inset-top)) 10px 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  pointer-events: none;
+}
+
+.room-tabs,
+.status-row {
+  pointer-events: auto;
+}
+
+.room-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 5px;
+  padding: 5px;
+  border-radius: 16px;
+  background: linear-gradient(180deg, var(--wood-light) 0%, var(--wood-mid) 45%, var(--wood-dark) 100%);
+  border: 2px solid var(--wood-border);
+  box-shadow:
+    0 4px 12px rgba(32, 16, 6, 0.38),
+    inset 0 1px 0 rgba(255, 232, 198, 0.45);
+}
+
+.room-tab {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 7px 6px;
+  border-radius: 11px;
+  font-family: var(--font-display);
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #fcebd2;
+  text-shadow: 0 1px 2px rgba(45, 22, 8, 0.55);
+  transition: transform 0.14s ease, background 0.18s ease, color 0.18s ease;
+}
+
+.room-tab:active {
+  transform: scale(0.96);
+}
+
+.room-tab.is-active {
+  background: linear-gradient(180deg, #fffdf7 0%, #f9ebd0 100%);
+  color: var(--ink);
+  text-shadow: none;
+  box-shadow:
+    0 2px 6px rgba(45, 22, 8, 0.25),
+    inset 0 1px 0 #ffffff;
+}
+
+.tab-icon {
+  font-size: 14px;
+  line-height: 1;
+}
+
+.status-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.meter-card {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 2px;
+  padding: 4px 8px 4px;
+  border-radius: 14px;
+  background: linear-gradient(180deg, #fffaf0 0%, #f5e6cc 100%);
+  border: 2px solid var(--wood-mid);
+  box-shadow:
+    0 4px 12px rgba(35, 18, 8, 0.28),
+    inset 0 1px 0 #ffffff;
+  min-width: 158px;
+  text-align: left;
+  transition: border-color 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
+}
+
+.meter-card.has-key {
+  background: linear-gradient(180deg, #fff7d6 0%, #fbd978 100%);
+  border-color: #965710;
+  box-shadow:
+    0 4px 14px rgba(217, 142, 36, 0.48),
+    inset 0 1px 0 #fffbe6;
+  animation: gentle-pulse 1.9s ease-in-out infinite;
+}
+
+.meter-card.is-complete {
+  background: linear-gradient(180deg, #fffcf2 0%, #f7e6c0 100%);
+  border-color: #b87e2e;
+}
+
+.meter-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  width: 100%;
+  padding: 1px 3px;
+  border-radius: 8px;
+  text-align: left;
+  transition: background 0.15s ease, transform 0.12s ease;
+}
+
+.meter-row:active {
+  transform: scale(0.97);
+}
+
+.meter-row-head {
+  justify-content: flex-start;
+  gap: 5px;
+  padding-bottom: 2px;
+  border-bottom: 1px dashed rgba(147, 96, 56, 0.28);
+  border-radius: 0;
+}
+
+.meter-title {
+  font-family: var(--font-display);
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--ink);
+  letter-spacing: 0.01em;
+}
+
+.meter-key-action {
+  margin-left: auto;
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-weight: 800;
+  color: #7c4106;
+}
+
+.meter-key-goal {
+  font-size: 13px;
+  line-height: 1;
+  opacity: 0.45;
+  filter: grayscale(0.8);
+  transition: opacity 0.3s ease, filter 0.3s ease, transform 0.3s ease;
+}
+
+.meter-key-goal.is-warm {
+  opacity: 0.8;
+  filter: grayscale(0.2);
+}
+
+.meter-key-goal.is-earned {
+  opacity: 1;
+  filter: none;
+  transform: scale(1.16);
+}
+
+.meter-hearts {
+  display: flex;
+  gap: 2px;
+  line-height: 1;
+}
+
+.meter-stat {
+  font-family: var(--font-display);
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--heart-red);
+}
+
+.meter-stat.is-done {
+  color: #2c7d44;
+}
+
+.meter-row-quests {
+  margin-top: 1px;
+  padding: 2px 5px;
+  background: rgba(147, 96, 56, 0.1);
+  border: 1px solid rgba(147, 96, 56, 0.22);
+}
+
+.meter-row-quests.has-pulse {
+  background: linear-gradient(180deg, #fff4cc 0%, #f9d876 100%);
+  border-color: var(--gold-dark);
+}
+
+.meter-quest-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.meter-quest-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.meter-row-quests .meter-stat {
+  color: #7c4918;
+}
+
+.meter-row-quests .meter-stat.is-done {
+  color: #2c7d44;
+}
+
+.meter-chevron {
+  font-size: 13px;
+  font-weight: 800;
+  color: #8c5a2b;
+  line-height: 1;
+}
+
+.heart-pip {
+  font-size: 15px;
+  color: var(--heart-empty);
+  transition: color 0.25s ease, transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.heart-pip.is-filled {
+  color: var(--heart-red);
+  text-shadow: 0 1px 2px rgba(170, 35, 45, 0.28);
+}
+
+.heart-pip.is-half {
+  color: #ef8f8b;
+}
+
+.heart-pip.is-pop {
+  transform: scale(1.32);
+}
+
+.top-tools {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.icon-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  height: 38px;
+  min-width: 38px;
+  padding: 0 9px;
+  border-radius: 13px;
+  background: linear-gradient(180deg, #fffaf0 0%, #f3e2c4 100%);
+  border: 2px solid var(--wood-mid);
+  box-shadow:
+    0 4px 10px rgba(35, 18, 8, 0.25),
+    inset 0 1px 0 #ffffff;
+  font-size: 16px;
+  transition: transform 0.14s ease, box-shadow 0.2s ease;
+}
+
+.icon-btn:active {
+  transform: scale(0.93);
+}
+
+.icon-badge {
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.treasure-btn.has-pulse {
+  border-color: var(--gold-dark);
+  background: linear-gradient(180deg, #fff4cc 0%, #f9d876 100%);
+  animation: gentle-pulse 1.9s ease-in-out infinite;
+}
+
+/* ============================================================================
+ *  SPEELVELD (Volledige 9:16 kamerachtergrond + 2.5D Poekie)
+ * ============================================================================ */
+
+.playfield {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  touch-action: none;
+}
+
+.room-bg {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-image: url('assets/img/bg-woonkamer.webp');
+  transition: opacity 0.24s ease, filter 0.7s ease;
+}
+
+.room-bg.is-switching {
+  opacity: 0.35;
+}
+
+/* --- Avondstand (19:00 - 07:00 of handmatig) --- */
+.evening-tint {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: linear-gradient(180deg, rgba(16, 30, 68, 0.56) 0%, rgba(22, 34, 66, 0.34) 55%, rgba(16, 22, 44, 0.36) 100%);
+  mix-blend-mode: multiply;
+  transition: opacity 0.8s ease;
+  z-index: 4;
+}
+
+.phone-frame.theme-evening .evening-tint {
+  opacity: 1;
+}
+
+.phone-frame.theme-evening .playfield.room-woonkamer .evening-tint {
+  background: linear-gradient(180deg, rgba(20, 26, 56, 0.42) 0%, rgba(30, 24, 42, 0.25) 60%, rgba(18, 16, 30, 0.34) 100%);
+}
+
+.phone-frame.theme-evening .playfield.room-tuin .room-bg {
+  filter: brightness(0.76) saturate(0.88) hue-rotate(-8deg);
+}
+
+.phone-frame.theme-evening .playfield.room-keuken .room-bg {
+  filter: brightness(0.84) contrast(1.04);
+}
+
+.phone-frame.theme-evening .playfield.room-woonkamer .room-bg {
+  filter: brightness(0.86) saturate(1.08);
+}
+
+/* Sterren in de tuin bij avondstand */
+.garden-stars {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 36%;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.9s ease;
+  z-index: 5;
+}
+
+.phone-frame.theme-evening .playfield.room-tuin .garden-stars {
+  opacity: 1;
+}
+
+.star-dot {
+  position: absolute;
+  border-radius: 50%;
+  background: #fff9db;
+  box-shadow: 0 0 6px rgba(255, 246, 196, 0.9);
+  animation: star-twinkle var(--dur, 2.4s) ease-in-out infinite;
+  animation-delay: var(--delay, 0s);
+}
+
+@keyframes star-twinkle {
+  0%, 100% { opacity: 0.25; transform: scale(0.8); }
+  50% { opacity: 1; transform: scale(1.25); }
+}
+
+/* Kachelgloed (woonkamer) */
+.stove-glow {
+  position: absolute;
+  left: 48%;
+  top: 34%;
+  width: 46%;
+  height: 32%;
+  border-radius: 50%;
+  pointer-events: none;
+  opacity: 0;
+  z-index: 5;
+  background: radial-gradient(circle at 46% 42%, rgba(255, 162, 54, 0.56) 0%, rgba(255, 108, 28, 0.26) 44%, rgba(255, 90, 20, 0) 74%);
+  mix-blend-mode: screen;
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+.playfield.room-woonkamer .stove-glow {
+  opacity: 0.42;
+  animation: fire-flicker 2.4s ease-in-out infinite;
+}
+
+.phone-frame.theme-evening .playfield.room-woonkamer .stove-glow {
+  opacity: 0.78;
+}
+
+.playfield.room-woonkamer .stove-glow.is-stoked {
+  opacity: 1 !important;
+  transform: scale(1.22);
+  animation: fire-flicker-fast 0.45s ease-in-out infinite;
+}
+
+@keyframes fire-flicker {
+  0%, 100% { opacity: 0.38; transform: scale(1); }
+  50% { opacity: 0.55; transform: scale(1.04); }
+}
+
+@keyframes fire-flicker-fast {
+  0%, 100% { transform: scale(1.18); }
+  50% { transform: scale(1.28); }
+}
+
+/* Kerstboom extra twinkelende lichtjes (woonkamer) */
+.tree-sparkles {
+  position: absolute;
+  left: 2%;
+  top: 14%;
+  width: 46%;
+  height: 44%;
+  pointer-events: none;
+  opacity: 0;
+  z-index: 6;
+  transition: opacity 0.35s ease;
+}
+
+.playfield.room-woonkamer .tree-sparkles.is-active {
+  opacity: 1;
+}
+
+.tree-light {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fffdf0 0%, #ffd866 45%, rgba(255, 200, 60, 0) 75%);
+  animation: tree-blink 0.65s ease-in-out infinite alternate;
+  animation-delay: var(--delay, 0s);
+}
+
+@keyframes tree-blink {
+  from { transform: scale(0.5); opacity: 0.35; }
+  to { transform: scale(1.45); opacity: 1; }
+}
+
+/* Wiebelende rode kerstbal als Poekie ertegenaan tikt (Woonkamer) */
+.tree-bauble {
+  position: absolute;
+  left: 33%;
+  top: 51.5%;
+  width: 19px;
+  height: 19px;
+  margin-left: -9.5px;
+  border-radius: 50%;
+  pointer-events: none;
+  opacity: 0;
+  z-index: 19;
+  transform-origin: 50% -6px;
+  background: radial-gradient(circle at 32% 30%, #ff9b8f 0%, #c83d33 52%, #7d1e18 100%);
+  border: 1.5px solid #4a2415;
+  box-shadow: 0 0 10px rgba(255, 210, 120, 0.75);
+}
+
+.tree-bauble::before {
+  content: '';
+  position: absolute;
+  top: -5px;
+  left: 50%;
+  width: 6px;
+  height: 5px;
+  transform: translateX(-50%);
+  border-radius: 2px 2px 0 0;
+  background: #e6be6a;
+  border: 1px solid #5c3c16;
+}
+
+.playfield.room-woonkamer .tree-bauble.is-swinging {
+  opacity: 1;
+  animation: bauble-swing 0.55s ease-in-out 4 alternate;
+}
+
+@keyframes bauble-swing {
+  0% { transform: rotate(-28deg); }
+  50% { transform: rotate(22deg); }
+  100% { transform: rotate(-10deg); }
+}
+
+/* Koelkast deur highlight (keuken) */
+.fridge-flash {
+  position: absolute;
+  left: 56%;
+  top: 16%;
+  width: 21%;
+  height: 42%;
+  border-radius: 8px;
+  pointer-events: none;
+  opacity: 0;
+  z-index: 6;
+  background: linear-gradient(90deg, rgba(255, 252, 224, 0.52) 0%, rgba(255, 240, 184, 0.14) 70%, transparent 100%);
+  box-shadow: inset 3px 0 12px rgba(255, 248, 210, 0.65);
+  transition: opacity 0.25s ease;
+}
+
+.playfield.room-keuken .fridge-flash.is-open {
+  opacity: 1;
+}
+
+/* Gevuld brokjes-hoopje precies in het witte etensbakje (Keuken) */
+.bowl-kibble {
+  position: absolute;
+  left: var(--bowl-x, 84.2%);
+  top: var(--bowl-y, 58.2%);
+  width: var(--bowl-w, 10%);
+  transform: translate(-50%, -62%) scale(0.4);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 12;
+  transition: opacity 0.28s ease, transform 0.34s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.playfield.room-keuken .bowl-kibble.is-full {
+  opacity: 1;
+  transform: translate(-50%, -62%) scale(1);
+}
+
+.kibble-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  filter: drop-shadow(0 1px 2px rgba(36, 20, 8, 0.3));
+}
+
+/* ============================================================================
+ *  KEUKEN: HOUTEN KAST MET SLEUTELGAT, OPEN DEUR & VERJAARDAGSBRIEF
+ * ============================================================================ */
+
+.kitchen-cabinet {
+  position: absolute;
+  left: var(--cab-left, 11.8%);
+  top: var(--cab-top, 25.2%);
+  width: var(--cab-width, 17.5%);
+  height: var(--cab-height, 27.6%);
+  z-index: 12;
+  display: none;
+  perspective: 420px;
+}
+
+.playfield.room-keuken .kitchen-cabinet {
+  display: block;
+}
+
+.cabinet-tap-btn {
+  position: absolute;
+  inset: -4% -6%;
+  z-index: 4;
+  border-radius: 10px;
+  background: transparent;
+}
+
+.kitchen-cabinet.is-open .cabinet-tap-btn {
+  pointer-events: none;
+}
+
+.kitchen-cabinet.is-rattling {
+  animation: cabinet-rattle 0.34s ease-in-out;
+}
+
+@keyframes cabinet-rattle {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-3px); }
+  50% { transform: translateX(3px); }
+  75% { transform: translateX(-2px); }
+}
+
+/* Gloeiend sleutelgat als Evi de sleutel heeft en de kast nog dicht zit */
+.cabinet-keyhole-glow {
+  position: absolute;
+  left: 11%;
+  top: 50%;
+  width: 28px;
+  height: 28px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  pointer-events: none;
+  opacity: 0;
+  z-index: 5;
+  background: radial-gradient(circle, rgba(255, 245, 180, 0.95) 0%, rgba(255, 200, 60, 0.65) 45%, rgba(255, 185, 40, 0) 75%);
+  transition: opacity 0.35s ease;
+}
+
+.kitchen-cabinet.needs-key-glow:not(.is-open) .cabinet-keyhole-glow {
+  opacity: 1;
+  animation: keyhole-pulse 1.3s ease-in-out infinite;
+}
+
+@keyframes keyhole-pulse {
+  0%, 100% { transform: translate(-50%, -50%) scale(0.88); opacity: 0.72; }
+  50% { transform: translate(-50%, -50%) scale(1.32); opacity: 1; }
+}
+
+/* Warm verlicht kast-interieur (zichtbaar zodra de deur openzwaait) */
+.cabinet-interior {
+  position: absolute;
+  inset: 0;
+  border-radius: 4px;
+  background:
+    radial-gradient(circle at 52% 58%, rgba(255, 224, 145, 0.42) 0%, rgba(110, 68, 34, 0.25) 55%, rgba(46, 26, 12, 0.85) 100%),
+    linear-gradient(180deg, #4b2d18 0%, #613c21 55%, #3d2412 100%);
+  border: 2.5px solid #4c2d17;
+  box-shadow: inset 0 6px 18px rgba(18, 9, 3, 0.72);
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  overflow: hidden;
+}
+
+.cabinet-shelf {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 66%;
+  height: 7px;
+  background: linear-gradient(180deg, #9b673c 0%, #684020 100%);
+  border-top: 1px solid #c99460;
+  box-shadow: 0 4px 8px rgba(15, 7, 2, 0.5);
+}
+
+.kitchen-cabinet.is-open .cabinet-interior {
+  opacity: 1;
+}
+
+/* Zwaaiende houten kastdeur (scharniert aan de rechterkant!) */
+.cabinet-door-swing {
+  position: absolute;
+  inset: 0;
+  border-radius: 3px;
+  background: linear-gradient(160deg, #b57e4a 0%, #996436 52%, #7d4e27 100%);
+  border: 2.5px solid #4c2d17;
+  box-shadow:
+    inset 0 0 0 6px rgba(135, 86, 44, 0.65),
+    inset 0 0 0 8px rgba(74, 42, 20, 0.45);
+  transform-origin: right center;
+  transform: rotateY(0deg);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 3;
+  transition: transform 0.65s cubic-bezier(0.25, 0.9, 0.3, 1.05), opacity 0.18s ease;
+}
+
+.kitchen-cabinet.is-open .cabinet-door-swing {
+  opacity: 1;
+  transform: rotateY(108deg);
+  box-shadow: -6px 6px 14px rgba(24, 12, 4, 0.45);
+}
+
+/* De verjaardagsbrief op de plank in de open kast */
+.cabinet-letter-btn {
+  position: absolute;
+  left: 50%;
+  top: 52%;
+  width: 78%;
+  max-width: 64px;
+  transform: translate(-50%, -50%) scale(0.65);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 6;
+  transition: opacity 0.4s ease 0.25s, transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) 0.25s;
+}
+
+.kitchen-cabinet.is-open .cabinet-letter-btn {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translate(-50%, -50%) scale(1);
+  animation: letter-float 2.1s ease-in-out 0.7s infinite;
+}
+
+.letter-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  filter: drop-shadow(0 0 10px rgba(255, 224, 120, 0.85)) drop-shadow(0 4px 6px rgba(24, 10, 2, 0.45));
+}
+
+@keyframes letter-float {
+  0%, 100% { transform: translate(-50%, -50%) rotate(-3deg) scale(1); }
+  50% { transform: translate(-50%, -58%) rotate(3deg) scale(1.08); }
+}
+
+/* Gevonden gouden sleutel op de vloer bij Poekie (bij 100%) */
+.found-key-btn {
+  position: absolute;
+  left: 50%;
+  top: 76%;
+  transform: translate(-50%, -50%);
+  z-index: 24;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 12px;
+  animation: key-bob 1.5s ease-in-out infinite;
+}
+
+.found-key-glow {
+  position: absolute;
+  width: 68px;
+  height: 68px;
+  top: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 240, 155, 0.9) 0%, rgba(255, 198, 60, 0.35) 55%, rgba(255, 198, 60, 0) 76%);
+  pointer-events: none;
+}
+
+.found-key-icon {
+  position: relative;
+  font-size: 38px;
+  line-height: 1;
+  filter: drop-shadow(0 3px 6px rgba(55, 28, 6, 0.45));
+}
+
+.found-key-tag {
+  position: relative;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, var(--gold-light) 0%, var(--gold-mid) 100%);
+  border: 2px solid #8a5010;
+  box-shadow: 0 3px 8px rgba(38, 18, 4, 0.35);
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-weight: 700;
+  color: #46260b;
+  white-space: nowrap;
+}
+
+@keyframes key-bob {
+  0%, 100% { transform: translate(-50%, -50%) translateY(0); }
+  50% { transform: translate(-50%, -50%) translateY(-7px); }
+}
+
+/* Blauwe speelrail balletje (woonkamer) — exact op het 9:16 rail-kanaal via JS uitgelijnd */
+.rail-track {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0;
+  z-index: 8;
+  transition: opacity 0.2s ease;
+}
+
+.playfield.room-woonkamer .rail-track.is-rolling {
+  opacity: 1;
+}
+
+.rail-ball {
+  position: absolute;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(circle at 35% 32%, #fff5a8 0%, #f79d36 55%, #b84418 100%);
+  border: 1.5px solid #4a2410;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.38);
+  will-change: left, top, opacity;
+}
+
+.rail-track.is-rolling .rail-ball {
+  animation: rail-roll-exact 0.82s ease-in-out 4 alternate;
+}
+
+@keyframes rail-roll-exact {
+  0% {
+    left: var(--rail-x0, 2.8%);
+    top: var(--rail-y0, 62.3%);
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(0.95);
+  }
+  22% {
+    left: var(--rail-x1, 7.6%);
+    top: var(--rail-y1, 63.1%);
+    opacity: 0.72;
+    transform: translate(-50%, -50%) scale(0.92);
+  }
+  50% {
+    left: var(--rail-x2, 12.6%);
+    top: var(--rail-y2, 63.4%);
+    opacity: 0.68;
+    transform: translate(-50%, -50%) scale(0.94);
+  }
+  78% {
+    left: var(--rail-x3, 17.5%);
+    top: var(--rail-y3, 62.6%);
+    opacity: 0.78;
+    transform: translate(-50%, -50%) scale(0.92);
+  }
+  100% {
+    left: var(--rail-x4, 20.2%);
+    top: var(--rail-y4, 61.6%);
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(0.98);
+  }
+}
+
+/* --- Hotspots laag --- */
+.hotspots-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  pointer-events: none;
+}
+
+.hotspot-btn {
+  position: absolute;
+  pointer-events: auto;
+  border-radius: 16px;
+  background: transparent;
+  transition: transform 0.2s ease;
+}
+
+.hotspot-btn.is-rustling {
+  animation: bush-rustle 0.45s ease-in-out;
+}
+
+@keyframes bush-rustle {
+  0%, 100% { transform: translateX(0) rotate(0deg); }
+  25% { transform: translateX(-4px) rotate(-2deg); }
+  50% { transform: translateX(4px) rotate(2deg); }
+  75% { transform: translateX(-2px) rotate(-1deg); }
+}
+
+/* Debug mode (?debug=1) */
+.phone-frame.is-debug .hotspot-btn {
+  background: rgba(255, 200, 40, 0.24);
+  border: 2px dashed rgba(255, 220, 80, 0.9);
+}
+
+.phone-frame.is-debug .hotspot-btn::after {
+  content: attr(data-label);
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  padding: 2px 6px;
+  border-radius: 6px;
+  background: rgba(30, 20, 12, 0.85);
+  color: #ffe38e;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+/* --- Items laag (snoepje, bolletje wol, vlinder, laserstip, vuurvliegjes) --- */
+.items-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 18;
+  pointer-events: none;
+}
+
+.floor-item {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  will-change: transform, left, top;
+}
+
+.floor-item img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 4px 5px rgba(30, 15, 5, 0.35));
+}
+
+.floor-item.item-treat {
+  width: 44px;
+  height: 44px;
+  animation: item-toss 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.floor-item.item-yarn {
+  width: 56px;
+  height: 56px;
+  pointer-events: auto;
+  cursor: grab;
+  touch-action: none;
+  z-index: 21;
+  transition: transform 0.12s ease;
+}
+
+.floor-item.item-yarn::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: 2px;
+  width: 72%;
+  height: 22%;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(28, 15, 6, 0.34) 0%, rgba(28, 15, 6, 0) 75%);
+  pointer-events: none;
+}
+
+.floor-item.item-yarn.is-dragging {
+  cursor: grabbing;
+  transform: translate(-50%, -62%) scale(1.14);
+}
+
+.floor-item.item-yarn.is-tossed {
+  animation: yarn-hop 0.34s cubic-bezier(0.25, 1.35, 0.5, 1);
+}
+
+.floor-item.item-yarn img {
+  position: relative;
+  transform: rotate(var(--yarn-rot, 0deg));
+  will-change: transform;
+}
+
+@keyframes yarn-hop {
+  0% { transform: translate(-50%, -50%) scale(0.88); }
+  45% { transform: translate(-50%, -95%) scale(1.1); }
+  100% { transform: translate(-50%, -50%) scale(1); }
+}
+
+.floor-item.item-butterfly-deco {
+  width: 52px;
+  height: 52px;
+  animation: butterfly-fly-away 2.8s ease-in-out forwards;
+}
+
+.floor-item.item-butterfly-swat {
+  width: 56px;
+  height: 56px;
+  animation: butterfly-swoop-dodge 2.2s ease-in-out forwards;
+}
+
+@keyframes butterfly-swoop-dodge {
+  0% { transform: translate(-50%, -50%) scale(0.55) rotate(-10deg); opacity: 0; }
+  16% { opacity: 1; transform: translate(calc(-50% + var(--swat-dx, 40px) * 0.55), -15px) scale(1.02) rotate(8deg); }
+  48% { opacity: 1; transform: translate(calc(-50% + var(--swat-dx, 40px)), 14px) scale(1.08) rotate(-12deg); }
+  66% { opacity: 1; transform: translate(calc(-50% + var(--swat-dx, 40px) * 1.15), -58px) scale(1.04) rotate(16deg); }
+  100% { opacity: 0; transform: translate(calc(-50% + var(--swat-dx, 40px) * 1.45), -260px) scale(0.75) rotate(-8deg); }
+}
+
+@keyframes item-toss {
+  0% { transform: translate(-50%, -180%) scale(0.6) rotate(-25deg); opacity: 0; }
+  65% { transform: translate(-50%, -45%) scale(1.08) rotate(8deg); opacity: 1; }
+  100% { transform: translate(-50%, -50%) scale(1) rotate(0deg); opacity: 1; }
+}
+
+@keyframes yarn-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes butterfly-fly-away {
+  0% { transform: translate(-50%, -50%) scale(0.5) rotate(-8deg); opacity: 0; }
+  15% { opacity: 1; transform: translate(-35%, -90%) scale(1) rotate(8deg); }
+  50% { transform: translate(-65%, -190%) scale(1.05) rotate(-10deg); opacity: 1; }
+  100% { transform: translate(-25%, -340%) scale(0.8) rotate(12deg); opacity: 0; }
+}
+
+/* Minigame klikbare doelen (vlinder & laserstip) */
+.mg-target {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  pointer-events: auto;
+  cursor: pointer;
+  z-index: 22;
+  touch-action: manipulation;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: target-pop 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.mg-target-butterfly {
+  width: 68px;
+  height: 68px;
+}
+
+.mg-target-butterfly img {
+  width: 58px;
+  height: 58px;
+  object-fit: contain;
+  filter: drop-shadow(0 5px 8px rgba(45, 24, 5, 0.4));
+  animation: flutter-hover 0.6s ease-in-out infinite alternate;
+}
+
+.mg-target-laser {
+  width: 62px;
+  height: 62px;
+}
+
+.laser-dot-core {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #ffffff 0%, #ff4757 38%, rgba(255, 45, 75, 0.72) 70%, rgba(255, 30, 60, 0) 100%);
+  box-shadow:
+    0 0 14px 5px rgba(255, 50, 75, 0.75),
+    0 0 26px 9px rgba(255, 80, 90, 0.38);
+  animation: laser-pulse 0.5s ease-in-out infinite alternate;
+}
+
+@keyframes target-pop {
+  from { transform: translate(-50%, -50%) scale(0.2); opacity: 0; }
+  to { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+}
+
+@keyframes flutter-hover {
+  from { transform: translateY(-4px) rotate(-8deg) scale(1); }
+  to { transform: translateY(4px) rotate(8deg) scale(1.06); }
+}
+
+@keyframes laser-pulse {
+  from { transform: scale(0.88); }
+  to { transform: scale(1.18); }
+}
+
+/* ============================================================================
+ *  EFTELING CROSSOVER: DROOMVLUCHT, SPROOKJESBOS-PADDENSTOEL & KERSTBOOM-TOVERIJ
+ * ============================================================================ */
+
+/* --- 1. Droomvlucht-vuurvliegjes & vallende sterren (Tuin-jacht in avondstand) --- */
+.mg-target-firefly {
+  width: 68px;
+  height: 68px;
+  animation: target-pop 0.22s ease, firefly-drift 2.1s ease-in-out infinite alternate;
+}
+
+.firefly-core {
+  position: relative;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #ffffff 0%, #fff2a6 40%, rgba(164, 232, 255, 0.85) 72%, rgba(140, 210, 255, 0) 100%);
+  box-shadow:
+    0 0 14px 6px rgba(255, 238, 145, 0.82),
+    0 0 28px 12px rgba(155, 224, 255, 0.45);
+}
+
+.firefly-core::before,
+.firefly-core::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  width: 14px;
+  height: 10px;
+  border-radius: 50% 50% 40% 40%;
+  background: rgba(232, 248, 255, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+}
+
+.firefly-core::before {
+  left: -10px;
+  transform-origin: right center;
+  animation: fairy-wing-l 0.16s ease-in-out infinite alternate;
+}
+
+.firefly-core::after {
+  right: -10px;
+  transform-origin: left center;
+  animation: fairy-wing-r 0.16s ease-in-out infinite alternate;
+}
+
+@keyframes fairy-wing-l {
+  from { transform: rotate(-28deg); }
+  to { transform: rotate(24deg); }
+}
+
+@keyframes fairy-wing-r {
+  from { transform: rotate(28deg); }
+  to { transform: rotate(-24deg); }
+}
+
+@keyframes firefly-drift {
+  0% { transform: translate(-50%, -50%) translate(-16px, -10px); }
+  50% { transform: translate(-50%, -50%) translate(8px, 12px); }
+  100% { transform: translate(-50%, -50%) translate(18px, -8px); }
+}
+
+.mg-target-star {
+  width: 76px;
+  height: 76px;
+  animation: star-glide 1.8s ease-in-out forwards;
+}
+
+.shooting-star-core {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32px;
+  color: #fff6c2;
+  text-shadow:
+    0 0 12px #ffd859,
+    0 0 24px #ffae33,
+    -14px -4px 10px rgba(255, 220, 120, 0.7);
+  animation: star-spin 0.9s ease-in-out infinite alternate;
+}
+
+@keyframes star-glide {
+  0% { transform: translate(-90%, -70%) scale(0.5); opacity: 0; }
+  15% { opacity: 1; }
+  100% { transform: translate(-10%, -30%) scale(1.12); opacity: 1; }
+}
+
+@keyframes star-spin {
+  from { transform: rotate(-12deg) scale(0.96); }
+  to { transform: rotate(12deg) scale(1.12); }
+}
+
+/* --- 2. Zingende Sprookjesbos-paddenstoel (Tuin) --- */
+.garden-mushroom {
+  position: absolute;
+  left: 33%;
+  top: 57%;
+  width: 39px;
+  height: 41px;
+  transform: translate(-50%, -50%);
+  transform-origin: 50% 85%;
+  z-index: 12;
+  display: none;
+  pointer-events: auto;
+  transition: transform 0.16s ease, filter 0.7s ease;
+  filter: saturate(0.88) sepia(0.1);
+}
+
+.playfield.room-tuin .garden-mushroom {
+  display: block;
+}
+
+.phone-frame.theme-evening .playfield.room-tuin .garden-mushroom {
+  filter: brightness(0.62) saturate(0.75) hue-rotate(-10deg) contrast(0.95);
+}
+
+.garden-mushroom:active {
+  transform: translate(-50%, -50%) scale(0.92);
+}
+
+.mushroom-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  filter: drop-shadow(0 2px 3px rgba(32, 26, 12, 0.24));
+}
+
+.garden-mushroom.is-singing {
+  animation: mushroom-dance 0.42s ease-in-out 7;
+}
+
+.phone-frame.theme-evening .playfield.room-tuin .garden-mushroom.is-singing {
+  filter: brightness(0.85) saturate(0.95) drop-shadow(0 0 10px rgba(255, 224, 140, 0.55));
+}
+
+@keyframes mushroom-dance {
+  0%, 100% { transform: translate(-50%, -50%) rotate(0deg) scale(1, 1); }
+  25% { transform: translate(-50%, -56%) rotate(-9deg) scale(0.96, 1.07); }
+  50% { transform: translate(-50%, -50%) rotate(0deg) scale(1.06, 0.93); }
+  75% { transform: translate(-50%, -56%) rotate(9deg) scale(0.96, 1.07); }
+}
+
+/* --- 3. Magische Toverster in de kerstboom & Kerstboom-Toverij (Woonkamer) --- */
+.tree-star-btn {
+  position: absolute;
+  left: 23.5%;
+  top: 21%;
+  width: 44px;
+  height: 44px;
+  transform: translate(-50%, -50%);
+  z-index: 13;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 238, 154, 0.55) 0%, rgba(255, 206, 86, 0.15) 55%, rgba(255, 206, 86, 0) 74%);
+  animation: star-beacon 2.4s ease-in-out infinite;
+}
+
+.playfield.room-woonkamer .tree-star-btn {
+  display: flex;
+}
+
+.tree-star-btn.is-hidden-game {
+  display: none !important;
+}
+
+.tree-star-glyph {
+  font-size: 26px;
+  line-height: 1;
+  color: #fff3b0;
+  text-shadow:
+    0 0 8px #ffb938,
+    0 0 18px rgba(255, 198, 70, 0.9),
+    0 1px 2px #5e3410;
+}
+
+@keyframes star-beacon {
+  0%, 100% { transform: translate(-50%, -50%) scale(0.95); }
+  50% { transform: translate(-50%, -50%) scale(1.12); }
+}
+
+.twinkel-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 23;
+  pointer-events: none;
+}
+
+.twinkel-orb {
+  position: absolute;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: auto;
+  border: 2.5px solid rgba(255, 250, 232, 0.85);
+  box-shadow:
+    0 4px 12px rgba(26, 12, 4, 0.45),
+    inset 0 2px 6px rgba(255, 255, 255, 0.55);
+  transition: transform 0.14s ease, filter 0.14s ease, box-shadow 0.14s ease;
+  opacity: 0.86;
+}
+
+.twinkel-layer.is-watching .twinkel-orb {
+  pointer-events: none;
+}
+
+.twinkel-orb:active {
+  transform: translate(-50%, -50%) scale(0.93);
+}
+
+.orb-gold {
+  left: 24%;
+  top: 25%;
+  background: radial-gradient(circle at 35% 32%, #fff8c9 0%, #f5be3b 55%, #b87412 100%);
+}
+
+.orb-ruby {
+  left: 12%;
+  top: 38%;
+  background: radial-gradient(circle at 35% 32%, #ffc9cf 0%, #e44b57 55%, #8f1d28 100%);
+}
+
+.orb-emerald {
+  left: 36%;
+  top: 38%;
+  background: radial-gradient(circle at 35% 32%, #c9ffe2 0%, #39b879 55%, #166b41 100%);
+}
+
+.orb-sapphire {
+  left: 24%;
+  top: 50%;
+  background: radial-gradient(circle at 35% 32%, #d4f1ff 0%, #4b9fe8 55%, #1d5594 100%);
+}
+
+.twinkel-orb.is-lit {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1.24);
+  filter: brightness(1.32);
+  box-shadow:
+    0 0 22px 8px rgba(255, 245, 190, 0.92),
+    inset 0 0 12px #ffffff;
+}
+
+.twinkel-orb.is-wrong {
+  animation: belly-swipe-shake 0.32s ease;
+  filter: brightness(0.65);
+}
+
+/* ============================================================================
+ *  POEKIE ACTOR (2.5D diepte, vloerschaduw, wiebel, buikval, spraakwolkje)
+ * ============================================================================ */
+
+.poekie-actor {
+  position: absolute;
+  z-index: 16;
+  width: 176px;
+  height: 176px;
+  /* Ankerpunt bij de pootjes (~89% omlaag, horizontaal midden) */
+  transform: translate(-50%, -86%) scale(var(--depth-scale, 0.92));
+  transform-origin: 50% 86%;
+  will-change: left, top, transform;
+  pointer-events: none;
+}
+
+.poekie-shadow {
+  position: absolute;
+  left: 50%;
+  bottom: 9%;
+  width: 64%;
+  height: 15%;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(28, 16, 8, 0.42) 0%, rgba(28, 16, 8, 0.16) 55%, rgba(28, 16, 8, 0) 78%);
+  transition: width 0.25s ease, opacity 0.25s ease;
+  pointer-events: none;
+}
+
+.poekie-actor.is-sleeping .poekie-shadow,
+.poekie-actor.is-bellyup .poekie-shadow {
+  width: 82%;
+  bottom: 8%;
+}
+
+.poekie-body {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  pointer-events: auto;
+  touch-action: none;
+  transform-origin: 50% 88%;
+}
+
+.poekie-sprite {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+  filter: drop-shadow(0 2px 3px rgba(30, 15, 5, 0.16));
+  transition: transform 0.12s ease;
+}
+
+/* Richting spiegelen bij lopen naar links */
+.poekie-actor.is-facing-left .poekie-sprite {
+  transform: scaleX(-1);
+}
+
+/* Lopen: subtiele CSS-wiebel (±4° rotatie, 6px hupje) */
+.poekie-actor.is-walking .poekie-body {
+  animation: poekie-walk-wobble 0.34s ease-in-out infinite;
+}
+
+@keyframes poekie-walk-wobble {
+  0%, 100% { transform: translateY(0px) rotate(-4deg); }
+  50% { transform: translateY(-6px) rotate(4deg); }
+}
+
+/* Spinnen: zachte tevreden ademhaling */
+.poekie-actor.is-purring .poekie-body {
+  animation: poekie-purr-vib 0.55s ease-in-out infinite;
+}
+
+@keyframes poekie-purr-vib {
+  0%, 100% { transform: scale(1, 1); }
+  50% { transform: scale(1.025, 0.985); }
+}
+
+/* Slapen: rustige ademhaling */
+.poekie-actor.is-sleeping .poekie-body {
+  animation: poekie-sleep-breath 2.8s ease-in-out infinite;
+}
+
+@keyframes poekie-sleep-breath {
+  0%, 100% { transform: scale(1, 1); }
+  50% { transform: scale(1.02, 0.975); }
+}
+
+/* Eten: gezellig knabbelen */
+.poekie-actor.is-eating .poekie-body {
+  animation: poekie-eat-bob 0.36s ease-in-out infinite;
+}
+
+@keyframes poekie-eat-bob {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(3px) scale(1.02, 0.97); }
+}
+
+/* Vangst-sprongetje bij minigame / spel */
+.poekie-actor.is-pouncing .poekie-body {
+  animation: poekie-pounce 0.38s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes poekie-pounce {
+  0% { transform: translateY(0) scale(1); }
+  45% { transform: translateY(-22px) scale(1.08, 0.94); }
+  100% { transform: translateY(0) scale(1); }
+}
+
+/* Op haar rug liggen: gezellig heen en weer wiebelen met pootjes in de lucht */
+.poekie-actor.is-bellyup .poekie-body {
+  animation: poekie-bellyup-sway 2.2s ease-in-out infinite;
+}
+
+@keyframes poekie-bellyup-sway {
+  0%, 100% { transform: rotate(-2deg) scale(1, 1); }
+  50% { transform: rotate(2.5deg) scale(1.02, 0.985); }
+}
+
+/* Grote katten-stretch na het wakker worden! */
+.poekie-actor.is-stretching .poekie-body {
+  animation: poekie-big-stretch 1.85s ease-in-out forwards;
+}
+
+@keyframes poekie-big-stretch {
+  0% { transform: scale(1, 1) translateY(0); }
+  24% { transform: scale(1.13, 0.9) translateY(5px) rotate(-2deg); }
+  58% { transform: scale(1.18, 0.87) translateY(6px) rotate(-3deg); }
+  74% { transform: scale(1.16, 0.88) translateY(6px) rotate(-1deg); }
+  100% { transform: scale(1, 1) translateY(0) rotate(0deg); }
+}
+
+/* Krabben / kneden aan het tapijt (Woonkamer random event) */
+.poekie-actor.is-scratching-rug .poekie-body {
+  animation: poekie-rug-scratch 0.36s ease-in-out infinite;
+}
+
+@keyframes poekie-rug-scratch {
+  0%, 100% { transform: translateX(0) translateY(2px) rotate(-2deg) scale(1.02, 0.97); }
+  50% { transform: translateX(-5px) translateY(4px) rotate(3deg) scale(1.05, 0.95); }
+}
+
+/* Vlinder uit de lucht proberen te slaan: hoge speelse sprong met pootje omhoog! */
+.poekie-actor.is-butterfly-swat .poekie-body {
+  animation: poekie-swat-leap 0.72s cubic-bezier(0.25, 1.35, 0.5, 1);
+}
+
+@keyframes poekie-swat-leap {
+  0% { transform: translateY(0) rotate(0deg) scale(1, 1); }
+  22% { transform: translateY(5px) scale(1.05, 0.93); }
+  54% { transform: translateY(-42px) rotate(-10deg) scale(1.07, 1.04); }
+  74% { transform: translateY(-28px) rotate(6deg) scale(1.04, 1); }
+  100% { transform: translateY(0) rotate(0deg) scale(1, 1); }
+}
+
+/* Tegen een kerstbal aantikken: dubbel speels poot-tikje omhoog! */
+.poekie-actor.is-bauble-bat .poekie-body {
+  animation: poekie-bauble-bat 0.44s ease-in-out 2;
+}
+
+@keyframes poekie-bauble-bat {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  45% { transform: translateY(-10px) rotate(7deg) scale(1.03); }
+}
+
+/* Buikkriebels: blij zacht wiebelen + subtiele waarschuwing net voor de buikval */
+.poekie-actor.is-belly-scratch .poekie-body {
+  animation: belly-scratch-wiggle 0.34s ease-in-out infinite;
+}
+
+@keyframes belly-scratch-wiggle {
+  0%, 100% { transform: rotate(-2.5deg) scale(1.02, 0.985); }
+  50% { transform: rotate(2.5deg) scale(0.99, 1.02); }
+}
+
+.poekie-actor.is-belly-warning .poekie-body {
+  animation: belly-warning-twitch 0.14s ease-in-out infinite;
+}
+
+@keyframes belly-warning-twitch {
+  0%, 100% { transform: translateX(-2px) rotate(-3deg); }
+  50% { transform: translateX(2px) rotate(3deg); }
+}
+
+/* Buikval: korte schud-uithaal */
+.poekie-actor.is-belly-swipe .poekie-body {
+  animation: belly-swipe-shake 0.36s ease-in-out;
+}
+
+@keyframes belly-swipe-shake {
+  0%, 100% { transform: translateX(0) rotate(0deg); }
+  20% { transform: translateX(-9px) rotate(-9deg) scale(1.05); }
+  45% { transform: translateX(9px) rotate(9deg) scale(1.05); }
+  70% { transform: translateX(-6px) rotate(-5deg); }
+}
+
+/* Envelop klaar: subtiele uitnodigende glans */
+.poekie-actor.has-envelope .poekie-sprite {
+  filter: drop-shadow(0 0 12px rgba(255, 220, 115, 0.85));
+}
+
+.poekie-actor.has-envelope .poekie-body {
+  animation: envelope-bob 1.8s ease-in-out infinite;
+  cursor: pointer;
+}
+
+@keyframes envelope-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
+/* Aai-hitzones: bovenste 65% = kop & rug, onderste 35% = buikval */
+.pet-zone {
+  position: absolute;
+  left: 14%;
+  width: 72%;
+  pointer-events: auto;
+  touch-action: none;
+}
+
+.pet-zone-head {
+  top: 14%;
+  height: 49%;
+}
+
+.pet-zone-belly {
+  top: 63%;
+  height: 27%;
+}
+
+/* Wanneer Poekie languit slaapt liggen kop/rug en buik lager in de 512x512 sprite */
+.poekie-actor.is-sleeping .pet-zone-head {
+  left: 8%;
+  width: 84%;
+  top: 52%;
+  height: 23%;
+}
+
+.poekie-actor.is-sleeping .pet-zone-belly {
+  left: 16%;
+  width: 68%;
+  top: 75%;
+  height: 15%;
+}
+
+/* Wanneer Poekie op haar rug ligt is haar hele zachte buikje naar boven gericht! */
+.poekie-actor.is-bellyup .pet-zone-head {
+  left: 68%;
+  width: 24%;
+  top: 52%;
+  height: 36%;
+}
+
+.poekie-actor.is-bellyup .pet-zone-belly {
+  left: 8%;
+  width: 62%;
+  top: 50%;
+  height: 38%;
+}
+
+.phone-frame.is-debug .pet-zone-head {
+  background: rgba(90, 220, 140, 0.25);
+  border: 1.5px dashed #3de07a;
+}
+
+.phone-frame.is-debug .pet-zone-belly {
+  background: rgba(255, 90, 90, 0.25);
+  border: 1.5px dashed #ff5555;
+}
+
+/* Spraakwolkje */
+.speech-bubble {
+  position: absolute;
+  bottom: 92%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: 210px;
+  padding: 8px 12px;
+  border-radius: 16px;
+  background: #fffcf5;
+  border: 2px solid var(--wood-mid);
+  box-shadow: 0 5px 14px rgba(34, 18, 8, 0.24);
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.3;
+  text-align: center;
+  color: var(--ink);
+  pointer-events: none;
+  z-index: 25;
+  animation: bubble-in 0.24s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.speech-bubble::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  border: 7px solid transparent;
+  border-top-color: var(--wood-mid);
+}
+
+.speech-bubble::before {
+  content: '';
+  position: absolute;
+  top: calc(100% - 2px);
+  left: 50%;
+  transform: translateX(-50%);
+  border: 6px solid transparent;
+  border-top-color: #fffcf5;
+  z-index: 1;
+}
+
+@keyframes bubble-in {
+  from { opacity: 0; transform: translate(-50%, 6px) scale(0.88); }
+  to { opacity: 1; transform: translate(-50%, 0) scale(1); }
+}
+
+/* ============================================================================
+ *  PARTICLES LAAG (Hartjes, Nootjes, Zzz, Vonkjes)
+ * ============================================================================ */
+
+.particles-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.particle {
+  position: absolute;
+  font-family: var(--font-display);
+  font-weight: 700;
+  pointer-events: none;
+  animation: particle-rise var(--dur, 1.2s) ease-out forwards;
+  text-shadow: 0 2px 4px rgba(45, 20, 10, 0.25);
+}
+
+@keyframes particle-rise {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 0) scale(0.6) rotate(var(--rot0, -8deg));
+  }
+  18% {
+    opacity: 1;
+    transform: translate(calc(-50% + var(--dx, 0px) * 0.25), -14px) scale(1.1) rotate(0deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(calc(-50% + var(--dx, 0px)), -74px) scale(0.95) rotate(var(--rot1, 10deg));
+  }
+}
+
+/* ============================================================================
+ *  MINIGAME HUD & TREASURE TOAST
+ * ============================================================================ */
+
+.minigame-hud {
+  position: absolute;
+  top: 15.5%;
+  left: 10px;
+  right: 10px;
+  z-index: 26;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.mg-pill {
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: rgba(255, 250, 238, 0.94);
+  border: 2px solid var(--wood-mid);
+  box-shadow: 0 3px 10px rgba(32, 16, 6, 0.22);
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.mg-score {
+  color: #c84b31;
+}
+
+.mg-record {
+  color: #8c5a18;
+}
+
+.mg-stop-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: rgba(255, 250, 238, 0.94);
+  border: 2px solid var(--wood-mid);
+  font-weight: 800;
+  color: var(--ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 3px 8px rgba(32, 16, 6, 0.2);
+}
+
+.treasure-toast {
+  position: absolute;
+  bottom: 15.5%;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 29;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: calc(100% - 28px);
+  max-width: 340px;
+  padding: 10px 14px;
+  border-radius: 16px;
+  background: linear-gradient(180deg, #fff8dc 0%, #fce49e 100%);
+  border: 2.5px solid var(--gold-dark);
+  box-shadow: 0 10px 26px rgba(38, 20, 6, 0.4);
+  text-align: left;
+  animation: toast-rise 0.32s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.toast-icon {
+  font-size: 26px;
+  line-height: 1;
+}
+
+.toast-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.toast-copy strong {
+  font-family: var(--font-display);
+  font-size: 14px;
+  color: var(--ink);
+}
+
+.toast-copy small {
+  font-size: 11.5px;
+  color: var(--ink-soft);
+}
+
+@keyframes toast-rise {
+  from { opacity: 0; transform: translate(-50%, 18px) scale(0.92); }
+  to { opacity: 1; transform: translate(-50%, 0) scale(1); }
+}
+
+.confetti-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 75;
+}
+
+/* ============================================================================
+ *  ONDERBALK (~14% hoogte, duimbereik) — Warm Wooden Action Shelf
+ * ============================================================================ */
+
+.bottom-bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 30;
+  padding: 8px 12px max(10px, env(safe-area-inset-bottom));
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 9px;
+  background: linear-gradient(180deg, var(--wood-light) 0%, var(--wood-mid) 36%, var(--wood-dark) 100%);
+  border-top: 2.5px solid var(--wood-border);
+  box-shadow:
+    0 -6px 18px rgba(26, 12, 4, 0.38),
+    inset 0 1px 0 rgba(255, 232, 198, 0.45);
+}
+
+.action-btn {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  min-height: 58px;
+  padding: 7px 4px;
+  border-radius: 14px;
+  background: linear-gradient(180deg, #fffdf8 0%, #f5e5c8 100%);
+  border: 2px solid #7d4e29;
+  box-shadow:
+    0 3px 0 #5b361a,
+    inset 0 1px 0 #ffffff;
+  transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.2s ease;
+}
+
+.action-btn:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 #5b361a;
+}
+
+.action-btn.is-active {
+  background: linear-gradient(180deg, #ffffff 0%, #ffeec6 100%);
+  border-color: var(--gold-dark);
+  box-shadow:
+    0 3px 0 #8a5314,
+    0 0 0 2px rgba(255, 224, 130, 0.55),
+    inset 0 1px 0 #ffffff;
+}
+
+.action-icon {
+  font-size: 21px;
+  line-height: 1;
+}
+
+.action-label {
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.1;
+}
+
+.action-btn.is-on-cooldown {
+  filter: grayscale(0.35) brightness(0.92);
+}
+
+.cooldown-pill {
+  position: absolute;
+  top: -7px;
+  right: -5px;
+  padding: 2px 6px;
+  border-radius: 999px;
+  background: var(--wood-dark);
+  color: #fff6e5;
+  font-family: var(--font-display);
+  font-size: 10.5px;
+  font-weight: 700;
+  border: 1.5px solid #f7d7a3;
+}
+
+.action-gift.is-locked {
+  opacity: 0.78;
+  background: linear-gradient(180deg, #e7d9c4 0%, #d4c0a4 100%);
+}
+
+.action-gift.is-unlocked {
+  background: linear-gradient(180deg, var(--gold-light) 0%, var(--gold-mid) 65%, #ebaa35 100%);
+  border-color: #965710;
+  box-shadow:
+    0 3px 0 #7a440a,
+    0 0 16px rgba(255, 212, 96, 0.72),
+    inset 0 1px 0 #fffbe6;
+  animation: gentle-pulse 1.7s ease-in-out infinite;
+}
+
+@keyframes gentle-pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.045); }
+}
+
+/* ============================================================================
+ *  MODALS & OVERLAYS (Startscherm, Verjaardagskaart, Schatkist, Minigame)
+ * ============================================================================ */
+
+.modal-backdrop,
+.overlay-card {
+  position: absolute;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: max(12px, env(safe-area-inset-top)) 14px max(12px, env(safe-area-inset-bottom));
+  background: rgba(24, 15, 10, 0.65);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  animation: fade-in 0.22s ease;
+  overflow: hidden;
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.parchment-panel {
+  position: relative;
+  width: 100%;
+  max-width: 360px;
+  max-height: calc(100% - 16px);
+  overflow-y: auto;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+  touch-action: pan-y;
+  padding: 20px 18px 18px;
+  border-radius: 24px;
+  background: linear-gradient(180deg, #fffdf7 0%, #f9ecd5 100%);
+  border: 3px solid var(--wood-mid);
+  box-shadow:
+    0 18px 48px rgba(18, 9, 4, 0.52),
+    inset 0 2px 0 #ffffff;
+  text-align: center;
+}
+
+.parchment-panel::-webkit-scrollbar {
+  display: none;
+}
+
+.modal-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #f0dec1;
+  border: 2px solid var(--cream-border);
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.welcome-portrait,
+.gift-header-art {
+  width: 124px;
+  height: 124px;
+  margin: -4px auto 6px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff3d2 0%, #f3d9a8 72%, rgba(243, 217, 168, 0) 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.welcome-portrait img,
+.gift-header-art img {
+  width: 116px;
+  height: 116px;
+  object-fit: contain;
+}
+
+.panel-badge {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: #f6e1ba;
+  border: 1.5px solid #d6aa6b;
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-weight: 600;
+  color: #7c4918;
+  margin-bottom: 6px;
+}
+
+.panel-title {
+  margin: 0 0 10px;
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--ink);
+}
+
+.panel-text,
+.panel-sub {
+  margin: 0 0 16px;
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: var(--ink-soft);
+}
+
+/* --- Spectaculaire Verjaardagskaart --- */
+.gift-backdrop {
+  background: radial-gradient(circle at 50% 35%, rgba(62, 34, 14, 0.72) 0%, rgba(18, 10, 6, 0.84) 100%);
+}
+
+.gift-panel {
+  max-width: 378px;
+  padding: 26px 18px 20px;
+  border: 3px solid #b57722;
+  background:
+    radial-gradient(circle at 50% 18%, rgba(255, 240, 178, 0.75) 0%, rgba(255, 249, 232, 0.25) 45%, rgba(249, 236, 213, 0) 70%),
+    linear-gradient(180deg, #fffef9 0%, #faedd3 100%);
+  box-shadow:
+    0 22px 60px rgba(14, 7, 2, 0.65),
+    0 0 36px rgba(255, 212, 102, 0.34),
+    inset 0 0 0 3px rgba(255, 234, 172, 0.75);
+  overflow-x: hidden;
+  animation: gift-pop-in 0.42s cubic-bezier(0.34, 1.4, 0.64, 1);
+}
+
+@keyframes gift-pop-in {
+  from { opacity: 0; transform: scale(0.84) translateY(20px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.gift-bunting {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 44px;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.gift-close {
+  z-index: 6;
+  top: 10px;
+  right: 10px;
+  background: rgba(255, 250, 238, 0.92);
+  border-color: #c59555;
+}
+
+.gift-hero {
+  position: relative;
+  width: 192px;
+  height: 184px;
+  margin: 10px auto 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  touch-action: none;
+  cursor: pointer;
+}
+
+.gift-hero.is-hero-purring .gift-hero-img {
+  animation: poekie-purr-vib 0.5s ease-in-out infinite;
+}
+
+.gift-hero-heart {
+  position: absolute;
+  z-index: 6;
+  font-size: 20px;
+  color: #e55b66;
+  pointer-events: none;
+  text-shadow: 0 2px 4px rgba(60, 20, 10, 0.2);
+  animation: particle-rise 1.15s ease-out forwards;
+}
+
+.gift-sunburst {
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  background:
+    repeating-conic-gradient(
+      from 0deg,
+      rgba(255, 224, 118, 0.42) 0deg 14deg,
+      rgba(255, 224, 118, 0) 14deg 30deg
+    );
+  mask-image: radial-gradient(circle, rgba(0, 0, 0, 1) 25%, rgba(0, 0, 0, 0) 72%);
+  -webkit-mask-image: radial-gradient(circle, rgba(0, 0, 0, 1) 25%, rgba(0, 0, 0, 0) 72%);
+  animation: sunburst-spin 22s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes sunburst-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.gift-hero-img {
+  position: relative;
+  z-index: 2;
+  width: 178px;
+  height: 178px;
+  object-fit: contain;
+  filter: drop-shadow(0 8px 16px rgba(92, 48, 12, 0.28));
+  animation: hero-poekie-float 2.8s ease-in-out infinite;
+}
+
+@keyframes hero-poekie-float {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-6px) scale(1.025); }
+}
+
+.gift-sparkle {
+  position: absolute;
+  z-index: 3;
+  pointer-events: none;
+  color: #f0a826;
+  animation: sparkle-twinkle 1.6s ease-in-out infinite alternate;
+}
+
+.gift-sparkle.sp-1 { top: 10px; left: 6px; font-size: 20px; animation-delay: 0s; }
+.gift-sparkle.sp-2 { top: 4px; right: 10px; font-size: 18px; animation-delay: 0.4s; }
+.gift-sparkle.sp-3 { bottom: 26px; left: 4px; font-size: 16px; animation-delay: 0.8s; }
+.gift-sparkle.sp-4 { bottom: 18px; right: 4px; font-size: 20px; animation-delay: 0.25s; }
+
+@keyframes sparkle-twinkle {
+  from { transform: scale(0.75) rotate(-10deg); opacity: 0.5; }
+  to { transform: scale(1.22) rotate(12deg); opacity: 1; }
+}
+
+.gift-title-hero {
+  font-size: 28px;
+  margin: 0 0 12px;
+  background: linear-gradient(180deg, #6a3312 0%, #b5511d 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Compact rond muziekknopje linksbovenin de verjaardagskaart */
+.gift-music-circle {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  z-index: 6;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 250, 238, 0.92);
+  border: 2px solid #c59555;
+  color: #6b3c14;
+  box-shadow: 0 2px 6px rgba(45, 22, 8, 0.16);
+  transition: transform 0.14s ease, background 0.2s ease;
+}
+
+.gift-music-circle:active {
+  transform: scale(0.92);
+}
+
+.gift-music-circle.is-playing {
+  background: linear-gradient(180deg, #8b5932 0%, #683e1f 100%);
+  border-color: #4d2c15;
+  color: #ffe89e;
+}
+
+.gift-music-circle.needs-tap {
+  background: linear-gradient(180deg, var(--gold-light) 0%, var(--gold-mid) 100%);
+  border-color: #8a5010;
+  color: #46260b;
+  animation: gentle-pulse 1.5s ease-in-out infinite;
+}
+
+.gift-music-eq {
+  display: none;
+  align-items: flex-end;
+  gap: 2px;
+  height: 13px;
+}
+
+.gift-music-circle.is-playing .gift-music-eq {
+  display: inline-flex;
+}
+
+.gift-music-circle.is-playing .gift-music-action {
+  display: none;
+}
+
+.gift-music-eq span {
+  width: 2.5px;
+  border-radius: 999px;
+  background: #ffd96e;
+  animation: eq-bounce 0.65s ease-in-out infinite alternate;
+}
+
+.gift-music-eq span:nth-child(1) { height: 5px; animation-delay: 0s; }
+.gift-music-eq span:nth-child(2) { height: 12px; animation-delay: 0.18s; }
+.gift-music-eq span:nth-child(3) { height: 8px; animation-delay: 0.34s; }
+
+@keyframes eq-bounce {
+  from { height: 4px; }
+  to { height: 13px; }
+}
+
+.gift-music-action {
+  font-size: 13px;
+  line-height: 1;
+  margin-left: 1px;
+}
+
+.gift-body {
+  text-align: left;
+  margin: 0 0 14px;
+  padding: 15px 16px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.84);
+  border: 2px solid #e0be86;
+  box-shadow: inset 0 1px 0 #ffffff, 0 4px 12px rgba(96, 56, 18, 0.08);
+}
+
+.gift-body p {
+  margin: 0 0 10px;
+  font-size: 14.5px;
+  line-height: 1.58;
+  color: var(--ink);
+}
+
+.gift-body p:last-child {
+  margin-bottom: 0;
+}
+
+.gift-figure {
+  margin: 0 0 14px;
+}
+
+.gift-figure img {
+  width: 100%;
+  border-radius: 14px;
+  border: 2px solid var(--cream-border);
+  display: block;
+}
+
+.gift-figure figcaption {
+  margin-top: 6px;
+  font-size: 12.5px;
+  color: var(--ink-soft);
+}
+
+.gift-signature {
+  margin: 0 0 16px;
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: 700;
+  color: #8c4518;
+}
+
+.result-big-score {
+  margin: 4px 0 10px;
+  font-family: var(--font-display);
+  font-size: 52px;
+  font-weight: 700;
+  line-height: 1;
+  color: #c9522e;
+  text-shadow: 0 3px 0 rgba(160, 80, 30, 0.16);
+}
+
+.panel-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.cta-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  padding: 12px 18px;
+  border-radius: 15px;
+  font-family: var(--font-display);
+  font-size: 15.5px;
+  font-weight: 700;
+  transition: transform 0.12s ease;
+}
+
+.cta-btn:active {
+  transform: translateY(2px);
+}
+
+.cta-gold {
+  background: linear-gradient(180deg, var(--gold-light) 0%, var(--gold-mid) 60%, #e6a02c 100%);
+  color: #46260b;
+  border: 2px solid #965710;
+  box-shadow: 0 4px 0 #7a440a, inset 0 1px 0 #fffbe6;
+}
+
+.cta-cream {
+  background: linear-gradient(180deg, #fffdf8 0%, #f2e1c2 100%);
+  color: var(--ink);
+  border: 2px solid var(--cream-border);
+  box-shadow: 0 3px 0 #a98153;
+}
+
+.cta-large {
+  padding: 14px 20px;
+  font-size: 17px;
+}
+
+/* --- Gamified Poekie's Schatkist (Trofeeënkast 3x2 + Detailkaart) --- */
+.treasure-panel {
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-color: var(--wood-border);
+  background: linear-gradient(180deg, #fbf0da 0%, #f2dfb9 100%);
+}
+
+.chest-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 13px 14px;
+  background: linear-gradient(180deg, var(--wood-light) 0%, var(--wood-mid) 52%, var(--wood-dark) 100%);
+  border-bottom: 2.5px solid var(--wood-border);
+  box-shadow: inset 0 1px 0 rgba(255, 232, 198, 0.45);
+  flex-shrink: 0;
+}
+
+.chest-banner-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-align: left;
+  flex: 1;
+  min-width: 0;
+}
+
+.chest-crest {
+  width: 40px;
+  height: 40px;
+  border-radius: 13px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 21px;
+  background: linear-gradient(180deg, var(--gold-light) 0%, var(--gold-mid) 100%);
+  border: 2px solid #7d470d;
+  box-shadow: 0 3px 0 #5b3208, inset 0 1px 0 #fffbe6;
+}
+
+.chest-heading {
+  margin: 0 0 4px;
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.1;
+  color: #fff8ea;
+  text-shadow: 0 1px 2px rgba(42, 20, 6, 0.55);
+}
+
+.chest-progress-wrap {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.chest-progress-bar {
+  width: 112px;
+  height: 9px;
+  border-radius: 999px;
+  background: rgba(45, 22, 8, 0.48);
+  border: 1.5px solid rgba(255, 226, 175, 0.35);
+  overflow: hidden;
+}
+
+.chest-progress-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #ffd966 0%, #ffaf38 100%);
+  box-shadow: 0 0 8px rgba(255, 214, 92, 0.7);
+  transition: width 0.35s ease;
+}
+
+.chest-count-pill {
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-weight: 700;
+  color: #ffe8a3;
+}
+
+.chest-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.chest-reset-btn {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  font-weight: 700;
+  color: rgba(255, 240, 214, 0.72);
+  background: rgba(45, 22, 8, 0.28);
+  border: 1.5px solid rgba(255, 232, 198, 0.25);
+  transition: background 0.15s ease, color 0.15s ease, transform 0.12s ease;
+}
+
+.chest-reset-btn:hover,
+.chest-reset-btn:active {
+  color: #fff8ea;
+  background: rgba(45, 22, 8, 0.5);
+  transform: scale(0.95);
+}
+
+.chest-close {
+  position: static;
+  flex-shrink: 0;
+  width: 34px;
+  height: 34px;
+  background: linear-gradient(180deg, #fff8eb 0%, #ebd3ab 100%);
+  border: 2px solid var(--wood-border);
+  box-shadow: 0 2px 0 rgba(35, 16, 4, 0.45);
+}
+
+.reset-confirm-box {
+  padding: 11px 13px;
+  background: linear-gradient(180deg, #fff3e6 0%, #f9dec6 100%);
+  border-bottom: 2px solid #d49675;
+  text-align: left;
+  flex-shrink: 0;
+}
+
+.reset-confirm-text {
+  margin: 0 0 9px;
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1.4;
+  color: #5c2618;
+}
+
+.reset-confirm-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.reset-btn-no,
+.reset-btn-yes {
+  padding: 6px 13px;
+  border-radius: 10px;
+  font-family: var(--font-display);
+  font-size: 12.5px;
+  font-weight: 700;
+  transition: transform 0.12s ease;
+}
+
+.reset-btn-no:active,
+.reset-btn-yes:active {
+  transform: scale(0.95);
+}
+
+.reset-btn-no {
+  background: #fffaf0;
+  color: var(--ink);
+  border: 1.5px solid var(--cream-border);
+}
+
+.reset-btn-yes {
+  background: linear-gradient(180deg, #e7655b 0%, #c84038 100%);
+  color: #fffaf5;
+  border: 1.5px solid #8a231d;
+}
+
+.treasure-scroll-body {
+  padding: 13px 13px 14px;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+  touch-action: pan-y;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.treasure-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 7px;
+}
+
+.trophy-slot {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  padding: 7px 4px 6px;
+  border-radius: 13px;
+  border: 2px solid #c9a777;
+  background: linear-gradient(180deg, #efe1c4 0%, #e1cda7 100%);
+  box-shadow: inset 0 2px 5px rgba(85, 52, 22, 0.14);
+  transition: transform 0.14s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.trophy-slot:active {
+  transform: scale(0.95);
+}
+
+.trophy-slot.is-unlocked {
+  background: linear-gradient(180deg, #fffef6 0%, #fde8ae 100%);
+  border-color: #c88622;
+  box-shadow:
+    0 3px 0 #9b6414,
+    inset 0 1px 0 #ffffff;
+}
+
+.trophy-slot.is-selected {
+  border-color: #6d3a10;
+  box-shadow:
+    0 0 0 2.5px #f5bc42,
+    0 4px 10px rgba(96, 52, 12, 0.28);
+  transform: translateY(-1px);
+}
+
+.trophy-medallion {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 19px;
+  background: rgba(128, 92, 54, 0.16);
+  border: 2px dashed #b29267;
+}
+
+.trophy-slot.is-unlocked .trophy-medallion {
+  background: radial-gradient(circle at 35% 30%, #fffdf0 0%, #ffd975 68%, #e09a2b 100%);
+  border: 2px solid #965710;
+  box-shadow: 0 2px 6px rgba(130, 74, 14, 0.3);
+}
+
+.trophy-slot.is-locked .trophy-medallion {
+  filter: grayscale(0.75);
+  opacity: 0.78;
+}
+
+.trophy-slot-label {
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--ink);
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.trophy-slot.is-locked .trophy-slot-label {
+  color: var(--ink-soft);
+}
+
+.trophy-star-pip {
+  position: absolute;
+  top: 5px;
+  right: 6px;
+  font-size: 11px;
+  line-height: 1;
+}
+
+/* Detailkaart onder het trofeeën-grid */
+.treasure-detail {
+  padding: 13px 14px;
+  border-radius: 16px;
+  text-align: left;
+  background: linear-gradient(180deg, #fffdf8 0%, #fcf3de 100%);
+  border: 2px solid var(--cream-border);
+  box-shadow: inset 0 1px 0 #ffffff, 0 3px 8px rgba(60, 34, 14, 0.1);
+}
+
+.treasure-detail.is-unlocked {
+  border-color: var(--gold-dark);
+  background: linear-gradient(180deg, #fffef8 0%, #fff2cc 100%);
+}
+
+.detail-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 7px;
+}
+
+.detail-icon {
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  border-radius: 11px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  background: #f3dfb8;
+  border: 1.5px solid #c99a5b;
+}
+
+.treasure-detail.is-unlocked .detail-icon {
+  background: linear-gradient(180deg, var(--gold-light) 0%, var(--gold-mid) 100%);
+  border-color: #965710;
+}
+
+.detail-title {
+  font-family: var(--font-display);
+  font-size: 15.5px;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.15;
+}
+
+.detail-tag {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #9a5d1c;
+}
+
+.treasure-story {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--ink);
+}
+
+.treasure-photo {
+  margin-top: 9px;
+  width: 100%;
+  border-radius: 12px;
+  border: 2px solid var(--cream-border);
+  display: block;
+}

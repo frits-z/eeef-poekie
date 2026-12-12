@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#2a211b" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>eeef.nl</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- ========================================================= -->
+  <!-- WERK IN UITVOERING (vóór 25 december 2026, standaard voor -->
+  <!-- het spel zodat er nooit een flits van Poekie te zien is)  -->
+  <!-- ========================================================= -->
+  <div id="maintenance-gate" class="maintenance-gate" role="dialog" aria-modal="true" aria-labelledby="maint-title">
+    <div class="maint-card">
+      <div class="maint-icon" aria-hidden="true">🛠️</div>
+      <p class="maint-domain">eeef.nl</p>
+      <h1 id="maint-title" class="maint-title">Werk in uitvoering</h1>
+      <p id="maint-subtitle" class="maint-subtitle">Er wordt op dit moment hard gewerkt aan eeef.nl. Kom binnenkort nog eens terug!</p>
+
+      <form id="maint-form" class="maint-form" autocomplete="off">
+        <input id="maint-password" class="maint-input" type="password" placeholder="Wachtwoord voor preview..." aria-label="Wachtwoord" />
+        <button type="submit" class="maint-submit">Open</button>
+      </form>
+      <p id="maint-error" class="maint-error is-hidden" role="alert">Onjuist wachtwoord.</p>
+    </div>
+  </div>
+
+  <div class="desktop-stage">
+    <main id="app" class="phone-frame" aria-label="Poekie verjaardagskaart voor Evi">
+
+      <!-- ===================================================== -->
+      <!-- BOVENBALK (~14% hoogte)                               -->
+      <!-- ===================================================== -->
+      <header class="top-bar">
+        <nav class="room-tabs" aria-label="Kamers">
+          <button type="button" class="room-tab is-active" data-room="woonkamer">
+            <span class="tab-icon" aria-hidden="true">🏠</span>
+            <span>Woonkamer</span>
+          </button>
+          <button type="button" class="room-tab" data-room="keuken">
+            <span class="tab-icon" aria-hidden="true">🍽️</span>
+            <span>Keuken</span>
+          </button>
+          <button type="button" class="room-tab" data-room="tuin">
+            <span class="tab-icon" aria-hidden="true">🌿</span>
+            <span>Tuin</span>
+          </button>
+        </nav>
+
+        <div class="status-row">
+          <div id="meter-card" class="meter-card" aria-label="Voortgang voor de Gouden Sleutel">
+            <button type="button" id="meter-key-row" class="meter-row meter-row-head" aria-label="Status gouden sleutel">
+              <span id="meter-key-goal" class="meter-key-goal" aria-hidden="true">🗝️</span>
+              <span id="meter-title" class="meter-title">Gouden Sleutel</span>
+              <span id="meter-key-action" class="meter-key-action is-hidden">→</span>
+            </button>
+
+            <button type="button" id="meter-hearts-row" class="meter-row meter-row-hearts" aria-label="Knuffelmeter hartjes">
+              <div id="meter-hearts" class="meter-hearts" aria-hidden="true">
+                <span class="heart-pip">♥</span>
+                <span class="heart-pip">♥</span>
+                <span class="heart-pip">♥</span>
+                <span class="heart-pip">♥</span>
+                <span class="heart-pip">♥</span>
+              </div>
+              <span id="meter-percent" class="meter-stat">0%</span>
+            </button>
+
+            <button type="button" id="btn-treasure" class="meter-row meter-row-quests" aria-label="Open Quests en Poekie's Schatkist">
+              <span class="meter-quest-label"><span aria-hidden="true">💎</span> Quests</span>
+              <span class="meter-quest-right">
+                <span id="treasure-count" class="meter-stat">0/9</span>
+                <span class="meter-chevron" aria-hidden="true">›</span>
+              </span>
+            </button>
+          </div>
+
+          <div class="top-tools">
+            <button type="button" id="btn-theme" class="icon-btn is-hidden" aria-label="Dag- en avondstand wisselen" title="Dag / Avondstand">
+              <span id="theme-icon" aria-hidden="true">🌙</span>
+            </button>
+            <button type="button" id="btn-sound" class="icon-btn" aria-label="Geluid aan of uit" title="Geluid aan/uit">
+              <span id="sound-icon" aria-hidden="true">🔊</span>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <!-- ===================================================== -->
+      <!-- SPEELVELD (~72% hoogte)                               -->
+      <!-- ===================================================== -->
+      <section id="playfield" class="playfield room-woonkamer" aria-label="Speelveld met Poekie">
+        <!-- Achtergrondlaag -->
+        <div id="room-bg" class="room-bg"></div>
+
+        <!-- Sfeerlagen (avondfilter, sterren in de tuin, kachelgloed, kerstboomlichtjes) -->
+        <div class="evening-tint" aria-hidden="true"></div>
+        <div id="garden-stars" class="garden-stars" aria-hidden="true"></div>
+        <div id="stove-glow" class="stove-glow" aria-hidden="true"></div>
+        <div id="tree-sparkles" class="tree-sparkles" aria-hidden="true"></div>
+        <div id="tree-bauble" class="tree-bauble" aria-hidden="true"></div>
+        <div id="fridge-flash" class="fridge-flash" aria-hidden="true"></div>
+        <!-- Keuken: Brokjes-hoopje in het witte etensbakje wanneer gevuld -->
+        <div id="bowl-kibble" class="bowl-kibble" aria-hidden="true">
+          <svg viewBox="0 0 64 26" class="kibble-svg">
+            <ellipse cx="32" cy="18" rx="26" ry="7" fill="#7c4b24" stroke="#4a2b13" stroke-width="1.8" />
+            <circle cx="19" cy="14" r="5" fill="#9e6231" stroke="#4a2b13" stroke-width="1.5" />
+            <circle cx="29" cy="11" r="5.5" fill="#b4733c" stroke="#4a2b13" stroke-width="1.5" />
+            <circle cx="39" cy="12" r="5" fill="#9a5e2d" stroke="#4a2b13" stroke-width="1.5" />
+            <circle cx="47" cy="15" r="4.5" fill="#a86a36" stroke="#4a2b13" stroke-width="1.5" />
+            <circle cx="25" cy="17" r="4.5" fill="#895226" stroke="#4a2b13" stroke-width="1.4" />
+            <circle cx="35" cy="17" r="4.8" fill="#c27e43" stroke="#4a2b13" stroke-width="1.4" />
+          </svg>
+        </div>
+        <div id="rail-track" class="rail-track" aria-hidden="true">
+          <div id="rail-ball" class="rail-ball"></div>
+        </div>
+
+        <!-- Keuken: Houten kast op slot / open met verjaardagsbrief -->
+        <div id="kitchen-cabinet" class="kitchen-cabinet" aria-label="Houten kast in de keuken">
+          <div id="cabinet-keyhole-glow" class="cabinet-keyhole-glow" aria-hidden="true"></div>
+          <div class="cabinet-interior" aria-hidden="true">
+            <div class="cabinet-shelf"></div>
+          </div>
+          <button type="button" id="cabinet-letter-btn" class="cabinet-letter-btn" aria-label="Open verjaardagsbrief uit de kast">
+            <svg viewBox="0 0 84 62" class="letter-svg" aria-hidden="true">
+              <rect x="4" y="6" width="76" height="50" rx="6" fill="#fff6df" stroke="#5c381c" stroke-width="3" />
+              <path d="M6 9 L42 36 L78 9" fill="#f6e3ba" stroke="#5c381c" stroke-width="2.6" stroke-linejoin="round" />
+              <path d="M6 53 L31 32 M78 53 L53 32" stroke="#c79e63" stroke-width="2" stroke-linecap="round" />
+              <circle cx="42" cy="34" r="9" fill="#d94545" stroke="#5c2018" stroke-width="2" />
+              <path d="M38 34 L42 38 L46 34 C46 31 43 30 42 32 C41 30 38 31 38 34 Z" fill="#ffd9d9" />
+            </svg>
+          </button>
+          <div class="cabinet-door-swing" aria-hidden="true"></div>
+          <button type="button" id="cabinet-tap-btn" class="cabinet-tap-btn" aria-label="Houten kast openen"></button>
+        </div>
+
+        <!-- Gevonden gouden sleutel (verschijnt bij 100% Knuffelmeter voor Poekie's pootjes) -->
+        <button type="button" id="found-key-btn" class="found-key-btn is-hidden" aria-label="Pak de geheime gouden sleutel op">
+          <span class="found-key-glow" aria-hidden="true"></span>
+          <span class="found-key-icon" aria-hidden="true">🗝️</span>
+          <span class="found-key-tag">Pak sleutel!</span>
+        </button>
+
+        <!-- Klikbare Easter Egg Hotspots (dynamisch gevuld vanuit config.js) -->
+        <div id="hotspots-layer" class="hotspots-layer"></div>
+
+        <!-- Efteling: Magische Toverster in de kerstboom (Woonkamer) -->
+        <button type="button" id="tree-star-btn" class="tree-star-btn" aria-label="Start Kerstboom-Toverij" title="Kerstboom-Toverij">
+          <span class="tree-star-glyph" aria-hidden="true">★</span>
+        </button>
+
+        <!-- Efteling: Zingende Sprookjesbos-paddenstoel (Tuin) -->
+        <button type="button" id="garden-mushroom" class="garden-mushroom" aria-label="Zingende Sprookjesbos-paddenstoel" title="Zingende paddenstoel">
+          <svg viewBox="0 0 92 96" class="mushroom-svg" aria-hidden="true">
+            <defs>
+              <radialGradient id="mushCapGrad" cx="38%" cy="28%" r="68%">
+                <stop offset="0%" stop-color="#d27057" />
+                <stop offset="48%" stop-color="#b54d3c" />
+                <stop offset="86%" stop-color="#8b362a" />
+                <stop offset="100%" stop-color="#6e2920" />
+              </radialGradient>
+              <linearGradient id="mushStemGrad" x1="15%" y1="0%" x2="88%" y2="90%">
+                <stop offset="0%" stop-color="#ede0c6" />
+                <stop offset="55%" stop-color="#d8c39f" />
+                <stop offset="100%" stop-color="#b49a74" />
+              </linearGradient>
+              <linearGradient id="mushGillGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#b99c72" />
+                <stop offset="100%" stop-color="#dfd0b2" />
+              </linearGradient>
+            </defs>
+            <!-- Zachte aquarel-schaduw op het gras -->
+            <ellipse cx="46" cy="83" rx="26" ry="7" fill="rgba(42, 48, 24, 0.34)" />
+            <!-- Onderkant hoed (lamellen) -->
+            <ellipse cx="46" cy="52" rx="29" ry="7.5" fill="url(#mushGillGrad)" stroke="#4c3626" stroke-width="1.8" />
+            <!-- Steel met zachte schaduw -->
+            <path d="M37 51 C36 62 33 72 35 79 C38 84 54 84 57 79 C59 72 56 62 55 51 Z" fill="url(#mushStemGrad)" stroke="#4c3626" stroke-width="1.9" stroke-linejoin="round" />
+            <path d="M40 56 C40 64 39 71 40 77" stroke="#f6edd9" stroke-width="1.6" stroke-linecap="round" fill="none" opacity="0.65" />
+            <path d="M52 55 C53 63 54 70 53 76" stroke="#967c59" stroke-width="1.4" stroke-linecap="round" fill="none" opacity="0.55" />
+            <!-- Hoed met subtiele handgetekende vorm -->
+            <path d="M15 50 C14 29 29 15 46 15 C63 15 78 29 77 50 C76 55 62 57 46 57 C30 57 16 55 15 50 Z" fill="url(#mushCapGrad)" stroke="#4c3626" stroke-width="2" stroke-linejoin="round" />
+            <!-- Zachte lichtvlek linksboven (aquarel highlight) -->
+            <ellipse cx="34" cy="27" rx="13" ry="6.5" transform="rotate(-22 34 27)" fill="#e79a7f" opacity="0.32" />
+            <!-- Warme roomkleurige stippen (niet spierwit) -->
+            <ellipse cx="30" cy="33" rx="5.5" ry="4.4" transform="rotate(-14 30 33)" fill="#efe2c4" stroke="#7d3428" stroke-width="0.9" opacity="0.92" />
+            <ellipse cx="48" cy="24" rx="5.2" ry="3.8" transform="rotate(6 48 24)" fill="#f2e6cb" stroke="#7d3428" stroke-width="0.9" opacity="0.9" />
+            <ellipse cx="63" cy="36" rx="4.8" ry="4" transform="rotate(18 63 36)" fill="#e7d6b4" stroke="#742e23" stroke-width="0.9" opacity="0.88" />
+            <ellipse cx="44" cy="42" rx="4.6" ry="3.6" fill="#ecdec0" stroke="#7d3428" stroke-width="0.9" opacity="0.9" />
+            <ellipse cx="22" cy="45" rx="3.4" ry="2.6" transform="rotate(-12 22 45)" fill="#e5d4b1" stroke="#742e23" stroke-width="0.8" opacity="0.85" />
+            <ellipse cx="69" cy="47" rx="3" ry="2.2" transform="rotate(15 69 47)" fill="#decba5" stroke="#6c2a1f" stroke-width="0.8" opacity="0.82" />
+            <!-- Fijne inkt-arcering langs onderrand hoed -->
+            <path d="M21 52 C32 55 60 55 71 52" stroke="#5d231a" stroke-width="1.3" stroke-linecap="round" fill="none" opacity="0.45" />
+            <!-- Grassprietjes aan de voet zodat hij echt in het gras staat -->
+            <path d="M26 83 Q29 73 25 69 M31 84 Q34 75 37 72 M36 85 Q39 78 41 75 M52 84 Q55 75 59 73 M58 84 Q61 75 65 71 M63 83 Q66 76 70 75" stroke="#566f3a" stroke-width="2.1" stroke-linecap="round" fill="none" />
+            <path d="M28 84 Q32 76 33 73 M55 85 Q58 78 62 76" stroke="#7b9354" stroke-width="1.4" stroke-linecap="round" fill="none" />
+          </svg>
+        </button>
+
+        <!-- Efteling: Kerstboom-Toverij 4 magische lichtbollen (Simon Says) -->
+        <div id="twinkel-layer" class="twinkel-layer is-hidden" aria-label="Kerstboom-Toverij spel">
+          <button type="button" class="twinkel-orb orb-gold" data-orb="0" aria-label="Gouden lichtbol"></button>
+          <button type="button" class="twinkel-orb orb-ruby" data-orb="1" aria-label="Robijnrode lichtbol"></button>
+          <button type="button" class="twinkel-orb orb-emerald" data-orb="2" aria-label="Smaragdgroene lichtbol"></button>
+          <button type="button" class="twinkel-orb orb-sapphire" data-orb="3" aria-label="Sterrenblauwe lichtbol"></button>
+        </div>
+
+        <!-- Kerstboom-Toverij HUD -->
+        <div id="twinkel-hud" class="minigame-hud is-hidden" aria-live="polite">
+          <div class="mg-pill">✨ Ronde <span id="tw-round">1</span></div>
+          <div id="tw-status" class="mg-pill mg-score">Kijk goed...</div>
+          <div class="mg-pill mg-record">🏆 <span id="tw-best">0</span></div>
+          <button type="button" id="tw-stop" class="mg-stop-btn" aria-label="Stop Kerstboom-Toverij">✕</button>
+        </div>
+
+        <!-- Vloerlaag voor rondvliegende items (snoepje, bolletje wol, vlinder, laser) -->
+        <div id="items-layer" class="items-layer"></div>
+
+        <!-- Poekie Container (2.5D diepte + schaduw + sprite + 2 hitzones + spraakwolkje) -->
+        <div id="poekie-actor" class="poekie-actor" style="left: 46%; top: 76%;">
+          <div id="poekie-speech" class="speech-bubble is-hidden" role="status" aria-live="polite"></div>
+          <div class="poekie-shadow" aria-hidden="true"></div>
+          <div id="poekie-body" class="poekie-body">
+            <img id="poekie-sprite" class="poekie-sprite" src="assets/img/poekie-zit.png" alt="Poekie de kat" draggable="false" />
+            <!-- Aai-zones: bovenste 65% = kop & rug, onderste 35% = buikval -->
+            <div id="zone-head" class="pet-zone pet-zone-head" data-zone="head" aria-label="Aai Poekie over zijn kop en rug"></div>
+            <div id="zone-belly" class="pet-zone pet-zone-belly" data-zone="belly" aria-label="Poekie's buik"></div>
+          </div>
+        </div>
+
+        <!-- Particles laag (hartjes, muzieknootjes, Zzz, kruimels, vonkjes) -->
+        <div id="particles-layer" class="particles-layer" aria-hidden="true"></div>
+
+        <!-- Tuin-minigame HUD -->
+        <div id="minigame-hud" class="minigame-hud is-hidden" aria-live="polite">
+          <div class="mg-pill">⏱️ <span id="mg-timer">30</span>s</div>
+          <div class="mg-pill mg-score"><span id="mg-mode-icon">🦋</span> <span id="mg-score">0</span></div>
+          <div class="mg-pill mg-record">🏆 <span id="mg-record-label">Record: 18</span></div>
+          <button type="button" id="mg-stop" class="mg-stop-btn" aria-label="Stop minigame">✕</button>
+        </div>
+
+        <!-- Minigame resultaat-overlay -->
+        <div id="minigame-result" class="overlay-card is-hidden" role="dialog" aria-modal="true">
+          <div class="parchment-panel result-panel">
+            <div id="mg-result-badge" class="panel-badge">Tijd is om!</div>
+            <h2 id="mg-result-title" class="panel-title">Goed gejaagd!</h2>
+            <p id="mg-result-score" class="result-big-score">0</p>
+            <p id="mg-result-sub" class="panel-text"></p>
+            <div class="panel-actions">
+              <button type="button" id="mg-retry" class="cta-btn cta-gold">Nog een keer!</button>
+              <button type="button" id="mg-close" class="cta-btn cta-cream">Terug naar tuin</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Toast voor nieuw gevonden Schatkist-item -->
+        <button type="button" id="treasure-toast" class="treasure-toast is-hidden" aria-live="polite">
+          <span id="toast-icon" class="toast-icon">🏆</span>
+          <span class="toast-copy">
+            <strong id="toast-title">Nieuwe vondst!</strong>
+            <small id="toast-sub">Tik om Poekie's Schatkist te openen</small>
+          </span>
+        </button>
+      </section>
+
+      <!-- ===================================================== -->
+      <!-- ONDERBALK (~14% hoogte, duimbereik — 3 ruime knoppen) -->
+      <!-- ===================================================== -->
+      <footer class="bottom-bar" aria-label="Acties">
+        <button type="button" id="act-pet" class="action-btn is-active" data-action="pet">
+          <span class="action-icon" aria-hidden="true">🤚</span>
+          <span class="action-label">Aaien</span>
+        </button>
+        <button type="button" id="act-treat" class="action-btn" data-action="treat">
+          <span class="action-icon" aria-hidden="true">🐟</span>
+          <span class="action-label">Snoepje</span>
+          <span id="treat-cooldown" class="cooldown-pill is-hidden"></span>
+        </button>
+        <button type="button" id="act-play" class="action-btn" data-action="play">
+          <span id="play-icon" class="action-icon" aria-hidden="true">🧶</span>
+          <span id="play-label" class="action-label">Spelen</span>
+        </button>
+      </footer>
+
+      <!-- ===================================================== -->
+      <!-- STARTSCHERM OVERLAY                                   -->
+      <!-- ===================================================== -->
+      <div id="welcome-overlay" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="welcome-title">
+        <div class="parchment-panel welcome-panel">
+          <div class="welcome-portrait">
+            <img src="assets/img/poekie-zit.png" alt="Poekie wacht op je" />
+          </div>
+          <h1 id="welcome-title" class="panel-title">Gefeliciteerd schat!</h1>
+          <p id="welcome-subtitle" class="panel-text"></p>
+          <button type="button" id="btn-enter" class="cta-btn cta-gold cta-large">Naar binnen 🐾</button>
+        </div>
+      </div>
+
+      <!-- ===================================================== -->
+      <!-- VERJAARDAGSKAART / CADEAU MODAL (Spectaculaire kaart) -->
+      <!-- ===================================================== -->
+      <div id="gift-modal" class="modal-backdrop gift-backdrop is-hidden" role="dialog" aria-modal="true" aria-labelledby="gift-title">
+        <div class="parchment-panel gift-panel">
+          <!-- Feestelijke slinger bovenaan de kaart -->
+          <svg class="gift-bunting" viewBox="0 0 360 44" aria-hidden="true">
+            <path d="M-8 6 Q90 30 180 18 Q270 30 368 6" fill="none" stroke="#8a562a" stroke-width="2.2" />
+            <polygon points="18,12 44,17 28,38" fill="#e65f5c" stroke="#5c2818" stroke-width="1.4" />
+            <polygon points="56,19 84,23 68,42" fill="#f5c249" stroke="#5c2818" stroke-width="1.4" />
+            <polygon points="96,22 124,23 110,42" fill="#70b98e" stroke="#5c2818" stroke-width="1.4" />
+            <polygon points="136,21 164,19 151,38" fill="#78b0e2" stroke="#5c2818" stroke-width="1.4" />
+            <polygon points="196,19 224,21 209,38" fill="#f297b2" stroke="#5c2818" stroke-width="1.4" />
+            <polygon points="236,23 264,22 250,42" fill="#f5c249" stroke="#5c2818" stroke-width="1.4" />
+            <polygon points="276,23 304,19 292,42" fill="#e65f5c" stroke="#5c2818" stroke-width="1.4" />
+            <polygon points="316,17 342,12 332,38" fill="#70b98e" stroke="#5c2818" stroke-width="1.4" />
+          </svg>
+
+          <button type="button" id="gift-music-btn" class="gift-music-circle" aria-label="Verjaardagsliedje afspelen of pauzeren" title="Muziek pauzeren / hervatten">
+            <span class="gift-music-eq" aria-hidden="true">
+              <span></span><span></span><span></span>
+            </span>
+            <span id="gift-music-action" class="gift-music-action" aria-hidden="true">▶</span>
+          </button>
+
+          <button type="button" class="modal-close gift-close" data-close="gift-modal" aria-label="Sluiten">✕</button>
+
+          <div class="gift-hero">
+            <div class="gift-sunburst" aria-hidden="true"></div>
+            <span class="gift-sparkle sp-1" aria-hidden="true">✦</span>
+            <span class="gift-sparkle sp-2" aria-hidden="true">✨</span>
+            <span class="gift-sparkle sp-3" aria-hidden="true">✦</span>
+            <span class="gift-sparkle sp-4" aria-hidden="true">🎉</span>
+            <img class="gift-hero-img" src="assets/img/poekie-envelop.png" alt="Poekie met verjaardagsenvelop" />
+          </div>
+
+          <h2 id="gift-title" class="panel-title gift-title-hero">Speciaal voor jou</h2>
+
+          <div id="gift-body" class="gift-body"></div>
+          <figure id="gift-figure" class="gift-figure is-hidden">
+            <img id="gift-image" src="" alt="Cadeau foto" />
+            <figcaption id="gift-caption"></figcaption>
+          </figure>
+          <p id="gift-signature" class="gift-signature"></p>
+          <button type="button" class="cta-btn cta-gold gift-cta" data-close="gift-modal">Verder spelen met Poekie 🐾</button>
+        </div>
+      </div>
+
+      <!-- ===================================================== -->
+      <!-- POEKIE'S SCHATKIST MODAL (Gamified Trofeeënkast 3x2)  -->
+      <!-- ===================================================== -->
+      <div id="treasure-modal" class="modal-backdrop is-hidden" role="dialog" aria-modal="true" aria-labelledby="treasure-title">
+        <div class="parchment-panel treasure-panel">
+          <div class="chest-banner">
+            <div class="chest-banner-title">
+              <span class="chest-crest" aria-hidden="true">💎</span>
+              <div>
+                <h2 id="treasure-title" class="chest-heading">Poekie's Schatkist</h2>
+                <div class="chest-progress-wrap">
+                  <div class="chest-progress-bar">
+                    <div id="treasure-progress-fill" class="chest-progress-fill" style="width: 0%;"></div>
+                  </div>
+                  <span id="treasure-modal-count" class="chest-count-pill">0/9</span>
+                </div>
+              </div>
+            </div>
+            <div class="chest-actions">
+              <button type="button" id="btn-reset-game" class="chest-reset-btn" aria-label="Spel opnieuw beginnen" title="Opnieuw beginnen">↺</button>
+              <button type="button" class="modal-close chest-close" data-close="treasure-modal" aria-label="Sluiten">✕</button>
+            </div>
+          </div>
+
+          <div id="reset-confirm-box" class="reset-confirm-box is-hidden" role="alertdialog" aria-label="Bevestig reset">
+            <p class="reset-confirm-text">Wil je het spel helemaal opnieuw beginnen? Alle voortgang en schatten worden gewist.</p>
+            <div class="reset-confirm-actions">
+              <button type="button" id="btn-reset-no" class="reset-btn-no">Nee</button>
+              <button type="button" id="btn-reset-yes" class="reset-btn-yes">Ja, opnieuw</button>
+            </div>
+          </div>
+
+          <div class="treasure-scroll-body">
+            <div id="treasure-grid" class="treasure-grid" role="listbox" aria-label="Verzamelde schatten"></div>
+            <div id="treasure-detail" class="treasure-detail" aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Confetti Canvas (boven alle modals zodat confetti over de verjaardagskaart dwarrelt!) -->
+      <canvas id="confetti-canvas" class="confetti-canvas" aria-hidden="true"></canvas>
+
+    </main>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
